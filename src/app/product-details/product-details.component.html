@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="text-end pb-2">
+    <button type="button" class="btn btn-primary" 
+routerLinkActive="active" routerLink="/cart/id">Go To Cart</button>
+</div>
+    <div class="row pt-5 prd22"  *ngFor="let prd of products">
+        
+        <div class="card" style="width: 30rem;">
+            <img src="{{prd.image}}" class="card-img-top" alt="...">
+            <div class="card-body">
+              <h5 class="card-title">{{prd.id}}-{{prd.name}}</h5>
+              <p class="card-text">{{prd.price}} {{prd.description}}</p>
+              <button type="button" class="btn btn-primary" 
+              [routerLink]="['/cart',prd.id]"
+              routerLinkActive="active"
+              [queryParams]="{'id':prd.id,'name':prd.name,'price':prd.price,'image':prd.image, 'description':prd.description, 'category':prd.category}"
+              routerLinkActive="active" style="width: 150px;">Add To Cart</button>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="pt-5">
+   <button type="button" class="btn btn-primary" [routerLink]="['/product']">Back to Products</button>
+</div>
+ 

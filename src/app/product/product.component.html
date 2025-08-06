@@ -1,0 +1,48 @@
+
+<div class="container-fluid text-center">
+    <div class="text-end pb-2">
+            <button type="button" class="btn btn-primary" 
+        routerLinkActive="active" routerLink="/cart/id">Go To Cart</button>
+    </div>
+
+<table class="table">
+<thead class="table-dark">
+    <tr>
+        <th>Product-Id</th>
+        <th>Product-Title</th>
+        <th>Product-Price</th>
+        <th>Product-Description</th>
+        <th>Product-Category</th>
+        <th>Product-Image</th>
+        <th>Product-Rating</th>
+        <th>View</th>
+    </tr>
+</thead>
+<tbody>
+<tr *ngFor="let prd of products | paginate: { itemsPerPage: 6, currentPage: p }">
+    <!-- {{prd|json}} -->
+   <td>{{prd.id}}</td>
+   <td>{{prd.title}}</td>
+   <td>{{prd.price}}</td>
+   <td>{{prd.description}}</td>
+   <td>{{prd.category}}</td>
+   <td><img src="{{prd.image}}" alt="" style="height:30px;width:30px"></td>
+   <td>{{prd.rating.rate}}-{{prd.rating.count}}</td>
+   <td><button type="button" class="btn btn-primary" 
+    [routerLink]="['/product-details',prd.id]"
+    routerLinkActive="active"
+    [queryParams]="{'id':prd.id,'name':prd.title,'price':prd.price,'image':prd.image, 'description':prd.description, 'category':prd.category}"
+     style="width: 150px;">View-Product-details</button></td>
+    
+</tr>
+</tbody>
+</table>
+<!-- <mat-paginator #paginator
+                [length]="100"
+              [pageSize]="6"
+              [pageSizeOptions]="[5, 10, 25, 100]"
+              (page)="pageEvent = setPageSizeOptions('')">
+</mat-paginator> -->
+<pagination-controls (pageChange)="p = $event" class="float-right">
+</pagination-controls>
+</div>

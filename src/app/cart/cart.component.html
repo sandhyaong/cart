@@ -1,0 +1,26 @@
+
+<div class="container-fluid text-center">
+    <table class="table">
+    <thead class="table-dark">
+        <tr>
+            <th>Product-Id</th>
+            <th>Product-Name</th>
+            <th>Product-Price</th>
+            <th>Action</th>
+            <!-- <th>Product-Quantity</th> -->
+            <!-- <th>Product-Total</th> -->
+        </tr>
+    </thead>
+    <tr *ngFor="let prd of products">
+       <td>{{prd.id}}</td>
+       <td>{{prd.name}}</td>
+       <td>{{prd.price}}</td>
+       <!-- <td>{{prd.quantity}}</td> -->
+       <td><button type="button" class="btn btn-primary"
+         (click)="remove(prd.id)" style="color:red;">Remove From Cart</button>
+        </td>
+    </tr>
+    </table>
+    <button type="button" class="btn btn-primary m-2" routerLinkActive="active" routerLink="/payment">Payment/Ckeckout</button>
+    <button type="button" class="btn btn-primary" [routerLink]="['/product']">Back to Products</button>
+    </div>
